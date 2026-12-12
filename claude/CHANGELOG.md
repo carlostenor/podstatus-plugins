@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.3 — directory packaging
+
+- Move the plugin icon next to the manifest and keep the artwork terms in the package notice.
+- Describe API and MCP access as included with Professional and Network subscriptions.
+- No change to the OAuth configuration, the skill or the read-only permissions.
+
 ## 1.2.2 — submission metadata
 
 - Keep the directory description focused on read-only podcast analytics and text summaries.

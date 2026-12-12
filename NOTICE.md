@@ -6,7 +6,8 @@ service, database, podcast content or data returned by the service.
 
 The Podstatus name and logo identify the service and are not a grant of
 trademark rights. The bundled artwork has separate terms in
-[assets/NOTICE.md](assets/NOTICE.md). ChatGPT and Claude are trademarks of their
+[claude/NOTICE.md](claude/NOTICE.md) and
+[chatgpt/assets/NOTICE.md](chatgpt/assets/NOTICE.md). ChatGPT and Claude are trademarks of their
 respective owners. This package does not imply endorsement by OpenAI or Anthropic.
 
 Access to the hosted service remains subject to the account's subscription,

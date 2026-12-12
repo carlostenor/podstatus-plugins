@@ -1,6 +1,6 @@
 {
   "name": "podstatus",
-  "version": "1.2.2",
+  "version": "1.2.3",
   "description": "Podcast analytics for podcasters: track Apple Podcasts, Spotify and iVoox rankings, read listener reviews and draft client updates with Podstatus.",
   "author": {
     "name": "Podstatus",
@@ -24,7 +24,7 @@
     "iVoox"
   ],
   "displayName": "Podstatus",
-  "icon": "./assets/podstatus-icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "documentationUrl": "https://podstatus.com/docs/mcp",
   "supportUrl": "https://podstatus.com/docs/api",
   "privacyPolicyUrl": "https://podstatus.com/privacy",

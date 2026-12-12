@@ -1,5 +1,3 @@
-![Podstatus](assets/podstatus-icon.png)
-
 # Podstatus for Claude
 
 **Podcast stats for podcasters.**
@@ -40,10 +38,9 @@ can be validated locally and does not claim directory approval.
 - Use OP3 downloads and audience analytics when the source is connected and data exists.
 - Draft a client update or list available Podstatus reports.
 
-You need a **Professional or Network subscription with API access enabled** in
-Podstatus. Contact [hello@podstatus.com](mailto:hello@podstatus.com) if access is
-not enabled. The plugin accesses your tracked podcasts and approved permissions;
-it is not an unrestricted podcast search or data feed.
+You need a **Professional or Network subscription** in Podstatus. API and MCP
+access is included automatically. The plugin accesses your tracked podcasts and
+approved permissions; it is not an unrestricted podcast search or data feed.
 
 ## Try these prompts
 
