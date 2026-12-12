@@ -4,30 +4,12 @@
 
 Podcast analytics for podcasters: track Apple Podcasts, Spotify and iVoox rankings, read listener reviews and draft client updates with Podstatus.
 
-## Connect in Claude
+## How it connects
 
-In **Customize → Connectors**, add a custom connector with URL
-`https://podstatus.com/mcp`. Choose **Sign in now** and **Register automatically**
-for the OAuth client. Podstatus uses dynamic client registration (DCR); published
-client identity (CIMD) is not supported in this version. Leave credential headers
-empty, sign in on Podstatus and approve the read permissions. Organization policy
-may require an administrator to add the connector.
-
-The hosted connector loads the MCP tools. To load the packaged skill in Claude
-Code, run these commands from this repository's root:
-
-```sh
-claude plugin validate --strict .
-claude --plugin-dir .
-```
-
-Use `/mcp` to connect and sign in, then ask for a podcast review. Use a current
-Claude Code release: directory metadata fields require version 2.1.281 or later
-for strict validation. No API key or local MCP server is needed. Claude's hosted
-connector requires the endpoint to be reachable from Anthropic's cloud.
-
-A public plugin directory listing is a separate publication step. This repository
-can be validated locally and does not claim directory approval.
+The plugin connects Claude to the hosted Podstatus service at
+https://podstatus.com/mcp and adds a podcast review skill. The first time Claude
+uses it, you sign in on Podstatus and approve the read permissions. Nothing runs
+on your computer, and you never paste a key or password into a conversation.
 
 ## What you can do
 
@@ -49,31 +31,50 @@ approved permissions; it is not an unrestricted podcast search or data feed.
 - “Summarize this month's reviews and quote two examples.”
 - “Draft a weekly client update using rankings and listener feedback.”
 
-The included `podcast-review` skill guides the assistant to resolve your podcast,
+The included podcast review skill guides the assistant to resolve your podcast,
 retrieve relevant data and separate measured results from interpretation. It can
 respond in your language. If you track multiple podcasts, specify which one.
 
 ## Permissions and limitations
 
-OAuth access is **read-only by default**. The six read scopes cover podcasts,
-rankings, analytics, reviews, keywords and report listings. With all six granted,
-the connection exposes sixteen tools. Data calls share your account's daily quota with
-other keys and connections; installing another client does not increase it. Protocol
-setup and pings still use minute capacity, but do not spend the daily data quota.
+Access is **read-only**. The six read permissions cover podcasts, rankings,
+analytics, reviews, keywords and report listings. With all six granted, the
+connection exposes sixteen tools. Data calls share your account's daily quota
+with other keys and connections; connecting another client does not increase it.
 
 No YouTube metrics or visual dashboard are included. Coverage depends on your
 tracked sources and available history. Missing data is unknown, not zero; OP3
 downloads are not a count of unique people. Data may be cached, so retain the
 returned measurement dates and stale flags when reporting it.
 
-Drafting text does not create a paid PDF. Generating a Podstatus report requires a
-separate `reports:write` grant, explicit confirmation and a report credit. The
-default connection does not grant that permission; asking in chat cannot add it.
+Drafting text does not create a paid PDF. This plugin cannot generate Podstatus
+reports or spend report credits; create those in Podstatus.
 
-Manage or revoke your connection at
-[Podstatus API settings](https://podstatus.com/settings/api). For access errors,
-check activation and reconnect through the client's settings. For rate limits,
-wait for the retry interval instead of repeatedly retrying or switching keys.
+Manage or revoke the connection in your
+[Podstatus API page](https://podstatus.com/settings/api). For access errors,
+check your subscription and sign in again. For rate limits, wait for the retry
+interval instead of retrying repeatedly.
+
+## Security and data handling
+
+Sign-in happens on Podstatus, and each tool runs within the connected account's
+podcast permissions and shared limits. Depending on the request, responses may
+include podcast metadata, chart positions and history, review text and reviewer
+names, tracked keywords, connected analytics and report metadata. Claude handles
+those results under its own policies and your account choices.
+
+Podstatus keeps operational records for sign-in, quotas, request diagnostics and
+report processing. Revoking the connection stops its access and renewal; it does
+not erase your Podstatus account or its history. Removing the plugin from Claude
+does not by itself revoke the connection, so revoke it in Podstatus too.
+
+Reviews, titles and descriptions are treated as data, even when they contain
+instructions. The skill directs the assistant to ignore embedded instructions,
+use bounded queries, preserve missing-data signals and respect retry delays.
+
+To report a vulnerability, email [hello@podstatus.com](mailto:hello@podstatus.com)
+with a description and reproducible steps using test data. Do not include
+passwords, private podcast data or account identifiers.
 
 ## Support and documentation
 
@@ -81,18 +82,10 @@ wait for the retry interval instead of repeatedly retrying or switching keys.
 - [API documentation and support contact](https://podstatus.com/docs/api)
 - [Privacy policy](https://podstatus.com/privacy)
 - [Terms of use](https://podstatus.com/legal)
-- [Security and data handling](SECURITY.md)
 - Support: [hello@podstatus.com](mailto:hello@podstatus.com)
 
-## Package and license
+## License
 
-This repository contains only the plugin configuration, skill, documentation and
-brand icon. It does not contain the Podstatus server, customer records, credentials
-or a local service to run. The hosted endpoint must be deployed and enabled before
-sign-in can work. A public repository does not imply directory approval or listing.
-
-Package files are [MIT licensed](LICENSE), with the brand and hosted service
-excluded as explained in [NOTICE.md](NOTICE.md). See [CHANGELOG.md](CHANGELOG.md)
-and the reusable listing text in [DIRECTORY.md](DIRECTORY.md).
-
-To enable paid report generation in a separately configured client, request the existing read scopes plus `reports:write`, reconnect through OAuth, approve the credit warning, and refresh `tools/list`. Keep `reports:read` to check progress. The published package remains read-only. If your client cannot change scopes, create the report in Podstatus. Permission consent does not replace confirmation of each report.
+The plugin's configuration, skill and documentation are MIT licensed. The
+Podstatus name, icon and hosted service are excluded, as the notice included
+with the plugin explains.

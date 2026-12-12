@@ -1,5 +1,11 @@
 # Changelog
 
+## 1.2.4 — directory packaging
+
+- Keep web addresses and contact details in the main description only.
+- Fold the security and data-handling notes into the main description.
+- Leave developer-only files out of the package.
+
 ## 1.2.3 — directory packaging
 
 - Move the plugin icon next to the manifest and keep the artwork terms in the package notice.
@@ -13,7 +19,7 @@
 
 ## 1.2.1 — directory discovery
 
-- Describe the plugin as podcast analytics for podcasters in listing metadata and READMEs.
+- Describe the plugin as podcast analytics for podcasters in listing metadata and documentation.
 - Include podcast, podcaster, podcasting and supported chart platforms in relevant search terms.
 - Preserve the existing brand icon, OAuth configuration and read-only permissions.
 
